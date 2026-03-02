@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-//@CrossOrigin("*")
 @RestController
 @RequestMapping("user")
 @RequiredArgsConstructor
@@ -25,7 +24,6 @@ public class UserController {
 
     @GetMapping({"", "/"})
     public ApiResponse<List<UserResponse>> getAll() {
-//        System.out.printf("hello");
         return ApiResponse.<List<UserResponse>>builder()
                 .code(200)
                 .result(userSevice.getAllUsersApi())
@@ -34,7 +32,6 @@ public class UserController {
 
     @PostMapping({"addUser", ""})
     public ApiResponse<UserResponse> createUser(@RequestBody @Valid UserCreateRequest request) {
-//        UserDto newUser = userSevice.createUser(userDto);
         return ApiResponse.<UserResponse>builder()
                 .result(userSevice.createUserApi(request))
                 .code(200)
@@ -65,7 +62,6 @@ public class UserController {
 
     @PutMapping("{id}")
     public ApiResponse<UserResponse> updateUser(@PathVariable int id, @RequestBody UserUpdateRequest request) {
-//        UserDto updatedUser = userSevice.updateUser(id, userDto);
         return ApiResponse.<UserResponse>builder()
                 .result(userSevice.updateUserApi(id, request))
                 .code(200)
